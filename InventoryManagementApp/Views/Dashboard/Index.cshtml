@@ -1,0 +1,41 @@
+﻿@* <h2>Dashboard</h2>
+
+<p>Total Products: @ViewBag.TotalProducts</p>
+<p>Total Vendors: @ViewBag.TotalVendors</p>
+<p>Low Stock Items: @ViewBag.LowStock</p> *@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3 shadow">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Products</h5>
+                <h2>@ViewBag.TotalProducts</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3 shadow">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Vendors</h5>
+                <h2>@ViewBag.TotalVendors</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3 shadow">
+            <div class="card-body text-center">
+                <h5 class="card-title">Low Stock Items</h5>
+                <h2>@ViewBag.LowStock</h2>
+            </div>
+        </div>
+    </div>
+
+</div>

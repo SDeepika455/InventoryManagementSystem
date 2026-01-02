@@ -1,0 +1,79 @@
+﻿@* @model IEnumerable<Vendor>
+
+<h2>Vendors</h2>
+<a href="/Vendor/Create">Add Vendor</a>
+
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var v in Model)
+    {
+        <tr>
+            <td>@v.VendorName</td>
+            <td>@v.ContactNo</td>
+            <td>@v.Email</td>
+            <td>@(v.IsActive ? "Active" : "Inactive")</td>
+            <td>
+                <a href="/Vendor/Edit/@v.VendorId">Edit</a> |
+                <a href="/Vendor/Toggle/@v.VendorId">Toggle</a>
+            </td>
+        </tr>
+    }
+</table> *@
+
+@model IEnumerable<Vendor>
+@{
+    ViewData["Title"] = "Vendors";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Vendors</h2>
+    <a class="btn btn-success" href="/Vendor/Create">+ Add Vendor</a>
+</div>
+
+<table class="table table-bordered table-hover shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th style="width:150px">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.VendorName</td>
+                <td>@v.ContactNo</td>
+                <td>@v.Email</td>
+
+                <td>
+                    @if (v.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactive</span>
+                    }
+                </td>
+
+                <td>
+                    <a class="btn btn-sm btn-primary" href="/Vendor/Edit/@v.VendorId">Edit</a>
+                    <a class="btn btn-sm btn-warning" href="/Vendor/Toggle/@v.VendorId">
+                        @(v.IsActive ? "Deactivate" : "Activate")
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
